@@ -32,7 +32,6 @@ This project explores the integration of OpenStreetMap (OSM) data with PostgreSQ
 - Applied spatial SQL functions to investigate geographic relationships, calculate areas, and identify overlapping features.
 - Used Common Table Expressions (CTEs), aggregation, and NULL-value handling to organize complex spatial queries and improve the reliability of analytical results.
 - Integrated PostGIS with Python and GeoPandas to retrieve and process spatial query results.
-- I produced the infrastructure map of Tempe Arizona
 
 ## How to View / Run
 
