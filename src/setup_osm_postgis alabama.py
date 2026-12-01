@@ -192,10 +192,24 @@ def setup_osm_postgis(
         if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", table_name) is None:
             raise ValueError(f"Invalid shapefile table name: {table_name!r}")
 
+        connection = psycopg2.connect(
+            dbname=db_name,
+            user=user,
+            password=password,
+            host=host,
+            port=port,
+        )
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute("SELECT to_regclass(%s);", (f"public.{table_name}",))
+                table_exists = cursor.fetchone()[0] is not None
+        finally:
+            connection.close()
+
         print(f"\nLoading {table_name} from {filename}...")
         shp2pgsql_command = [
             "shp2pgsql",
-            "-d",
+            "-d" if table_exists else "-c",
             "-I",
             "-s",
             "4326",
